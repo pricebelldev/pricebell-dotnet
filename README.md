@@ -55,7 +55,7 @@ catch (PriceBellApiException exception)
 }
 ```
 
-`ErrorCode` is the API's `error.code` (such as `rate_limited`, `product_limit` or `not_found`), or null when the body has none.
+`ErrorCode` is the API's `error.code` (such as `api_limit`, `product_limit` or `not_found`), or null when the body has none.
 
 | Exception | When |
 | --- | --- |

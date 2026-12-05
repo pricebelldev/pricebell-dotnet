@@ -77,7 +77,7 @@ public sealed class PriceBellApiException : PriceBellException
     public string? ErrorMessage { get; }
 
     /// <summary>
-    /// The API's machine-readable error code (<c>error.code</c> in the body, such as <c>rate_limited</c>,
+    /// The API's machine-readable error code (<c>error.code</c> in the body, such as <c>api_limit</c>,
     /// <c>product_limit</c> or <c>not_found</c>), or null when the body has none.
     /// </summary>
     public string? ErrorCode { get; }

@@ -290,10 +290,10 @@ public sealed class PriceBellClientTests
     [Fact]
     public async Task ReadsNestedErrorMessage()
     {
-        _handler.Responder = _ => Json(402, "{\"error\":{\"code\":\"rate_limited\",\"message\":\"No credits left\"}}");
+        _handler.Responder = _ => Json(402, "{\"error\":{\"code\":\"api_limit\",\"message\":\"No credits left\"}}");
         var error = await Assert.ThrowsAsync<PriceBellApiException>(() => _client.RequestAsync("GET", "/account"));
         Assert.Equal("No credits left", error.ErrorMessage);
-        Assert.Equal("rate_limited", error.ErrorCode);
+        Assert.Equal("api_limit", error.ErrorCode);
         _handler.Responder = _ => Json(200, "{}");
         await _client.SearchGoogleShoppingAsync(new SearchGoogleShoppingParams { Query = "airpods pro 2" });
     }
