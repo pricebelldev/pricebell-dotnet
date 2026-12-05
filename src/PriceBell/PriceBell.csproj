@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>PriceBell</AssemblyName>
+    <RootNamespace>PriceBell</RootNamespace>
+    <PackageId>PriceBell</PackageId>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <Title>PriceBell .NET SDK</Title>
+    <Authors>PriceBell</Authors>
+    <Company>PriceBell</Company>
+    <Copyright>Copyright (c) 2026 PriceBell</Copyright>
+    <Description>Official .NET SDK for the PriceBell Google Shopping price tracking API.</Description>
+    <PackageTags>google-shopping;price-tracking;price-history;price-comparison;api;sdk;pricebell</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://www.pricebell.dev</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pricebelldev/pricebell-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Link="LICENSE" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PriceBell.Tests" />
+  </ItemGroup>
+</Project>

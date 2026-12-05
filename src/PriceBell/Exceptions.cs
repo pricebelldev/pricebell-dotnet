@@ -1,0 +1,107 @@
+using System.Text.Json;
+
+namespace PriceBell;
+
+/// <summary>Base class for every SDK-defined exception.</summary>
+public class PriceBellException : Exception
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="message">Error message.</param>
+    /// <param name="innerException">Cause.</param>
+    public PriceBellException(string message, Exception? innerException = null)
+        : base(message, innerException)
+    {
+    }
+}
+
+/// <summary>The client configuration is missing or unusable.</summary>
+public sealed class PriceBellConfigurationException : PriceBellException
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="message">Error message.</param>
+    public PriceBellConfigurationException(string message)
+        : base(message)
+    {
+    }
+}
+
+/// <summary>A required parameter is missing or a value cannot be represented on the wire.</summary>
+public sealed class PriceBellSerializationException : PriceBellException
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="message">Error message.</param>
+    /// <param name="parameter">The parameter at fault.</param>
+    public PriceBellSerializationException(string message, string? parameter = null)
+        : base(message)
+    {
+        Parameter = parameter;
+    }
+
+    /// <summary>The parameter at fault, or null.</summary>
+    public string? Parameter { get; }
+}
+
+/// <summary>The request failed before a complete HTTP response was received (network error, timeout).</summary>
+public sealed class PriceBellTransportException : PriceBellException
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="message">Error message.</param>
+    /// <param name="innerException">Cause.</param>
+    public PriceBellTransportException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
+}
+
+/// <summary>PriceBell returned a non-success HTTP status.</summary>
+public sealed class PriceBellApiException : PriceBellException
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="rawResponse">The buffered response.</param>
+    /// <param name="responseBody">The parsed JSON body, if any.</param>
+    /// <param name="errorMessage">The "error" field of the body, if any.</param>
+    /// <param name="errorCode">The "error.code" field of the body, if any.</param>
+    public PriceBellApiException(RawResponse rawResponse, JsonElement? responseBody, string? errorMessage, string? errorCode = null)
+        : base(errorMessage ?? $"PriceBell API request failed with status {rawResponse.StatusCode}.")
+    {
+        RawResponse = rawResponse;
+        ResponseBody = responseBody;
+        ErrorMessage = errorMessage;
+        ErrorCode = errorCode;
+    }
+
+    /// <summary>HTTP status code.</summary>
+    public int StatusCode => RawResponse.StatusCode;
+
+    /// <summary>The "error" (or "message") field of the JSON body, or null.</summary>
+    public string? ErrorMessage { get; }
+
+    /// <summary>
+    /// The API's machine-readable error code (<c>error.code</c> in the body, such as <c>rate_limited</c>,
+    /// <c>product_limit</c> or <c>not_found</c>), or null when the body has none.
+    /// </summary>
+    public string? ErrorCode { get; }
+
+    /// <summary>The parsed JSON body, or null when the body is not JSON.</summary>
+    public JsonElement? ResponseBody { get; }
+
+    /// <summary>The buffered response.</summary>
+    public RawResponse RawResponse { get; }
+}
+
+/// <summary>A successful response could not be decoded as the documented representation.</summary>
+public sealed class PriceBellResponseDecodingException : PriceBellException
+{
+    /// <summary>Creates the exception.</summary>
+    /// <param name="message">Error message.</param>
+    /// <param name="rawResponse">The buffered response.</param>
+    /// <param name="innerException">Cause.</param>
+    public PriceBellResponseDecodingException(string message, RawResponse rawResponse, Exception? innerException = null)
+        : base(message, innerException)
+    {
+        RawResponse = rawResponse;
+    }
+
+    /// <summary>The buffered response.</summary>
+    public RawResponse RawResponse { get; }
+}
