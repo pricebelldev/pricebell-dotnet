@@ -4,7 +4,7 @@
     <AssemblyName>PriceBell</AssemblyName>
     <RootNamespace>PriceBell</RootNamespace>
     <PackageId>PriceBell</PackageId>
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.3.0</VersionPrefix>
     <Title>PriceBell .NET SDK</Title>
     <Authors>PriceBell</Authors>
     <Company>PriceBell</Company>
